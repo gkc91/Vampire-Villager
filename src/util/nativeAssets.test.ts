@@ -1,3 +1,4 @@
+/// <reference types="node" />  // vitest 4 no longer brings Node types along; these tests read files
 import { readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { resolve } from 'node:path';

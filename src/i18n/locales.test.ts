@@ -1,3 +1,4 @@
+/// <reference types="node" />  // vitest 4 no longer brings Node types along; these tests read files
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
