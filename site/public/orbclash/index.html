@@ -51,6 +51,8 @@
         --outline: 3px solid var(--ink);
         --drop: 0 5px 0 var(--ink);
         --radius: 18px;
+        --veil: rgb(8 17 46 / 0.62);
+        --veil-light: rgb(8 17 46 / 0.28);
         --shade: rgb(16 22 52 / 0.55);
         --shade-soft: rgb(16 22 52 / 0.7);
         --measure: 72rem;
@@ -132,7 +134,8 @@
       .lede { font-size: 1.15rem; color: var(--muted); max-width: 36rem; margin-top: 0.9rem; }
 
       /* Trailer */
-      .trailer { background: var(--night-deep); }
+      /* Section grounds are the game's own places (Gemini art), never a flat colour. */
+      .trailer { background: linear-gradient(var(--veil), var(--veil)), var(--night) url("/orbclash/img/bg/hero-blur.jpg") center / cover; }
       .trailer .wrap { display: grid; gap: 2rem; align-items: center; }
       @media (min-width: 60rem) { .trailer .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
       .screen {
@@ -142,7 +145,7 @@
       .screen video { width: 100%; height: auto; aspect-ratio: 16 / 9; }
 
       /* Roster: every ball, on the arena grass */
-      .roster { background: var(--grass); border-block: var(--outline); }
+      .roster { background: linear-gradient(var(--veil-light), var(--veil-light)), var(--grass) url("/orbclash/img/bg/meadow.jpg") center / cover; border-block: var(--outline); }
       .roster h2 { color: var(--paper); }
       .roster .lede { color: var(--paper); }
       .balls {
@@ -161,7 +164,7 @@
       .balls span { font-weight: 700; font-size: 0.78rem; color: var(--paper); text-align: center; line-height: 1.2; text-shadow: 0 1px 0 var(--grass-deep); }
 
       /* Arenas */
-      .arenas { background: var(--night); }
+      .arenas { background: linear-gradient(var(--veil-light), var(--veil-light)), var(--night) url("/orbclash/img/bg/caverns.jpg") center / cover; }
       .arena-row {
         list-style: none; margin: 2.2rem 0 0; padding: 0 0 0.6rem;
         display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 22%); gap: 1rem;
@@ -175,6 +178,7 @@
       .arena-row p { color: var(--muted); font-size: 0.9rem; }
 
       /* Modes */
+      .modes { background: linear-gradient(var(--veil), var(--veil)), var(--night-deep) url("/orbclash/img/bg/ember-blur.jpg") center / cover; }
       .modes .wrap { display: grid; gap: 2.5rem; align-items: center; }
       @media (min-width: 52rem) { .modes .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
       .phones { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; max-width: 30rem; }
@@ -185,9 +189,8 @@
       .mode-list p { color: var(--muted); font-size: 1.05rem; }
 
       /* Follow: the one action until the stores open */
-      .follow { background: var(--gold); color: var(--ink); border-top: var(--outline); text-align: center; }
-      .follow h2 { color: var(--ink); text-shadow: none; -webkit-text-stroke: 0; }
-      .follow .lede { color: var(--ink); margin-inline: auto; }
+      .follow { background: linear-gradient(var(--veil), var(--veil)), var(--night) url("/orbclash/img/hero.jpg") center 40% / cover; border-top: var(--outline); text-align: center; }
+      .follow .lede { color: var(--paper); margin-inline: auto; }
       .social { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 2rem; }
 
       footer { background: var(--ink); color: var(--muted); font-size: 0.9rem; padding: 1.6rem 0 2.4rem; }
