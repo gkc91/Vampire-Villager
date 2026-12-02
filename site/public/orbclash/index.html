@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="tr" data-lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orb Clash</title>
+    <meta name="description" content="Orb Clash: pick a ball, aim once, watch the fight. A ball-vs-ball battle game for phones by Lampwick Games." />
+    <link rel="icon" href="/orbclash/img/icon.png" />
+    <meta property="og:title" content="Orb Clash" />
+    <meta property="og:description" content="Pick a ball. Aim once. Watch the fight." />
+    <meta property="og:image" content="https://lampwickgames.com/orbclash/img/hero.jpg" />
+    <meta property="og:url" content="https://lampwickgames.com/orbclash" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/orbclash/img/orbclash-display.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Same language choice as the studio home page (same localStorage key), set before paint. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('lw_lang');
+          var lang = saved || (/^tr\b/i.test(navigator.language || '') ? 'tr' : 'en');
+          document.documentElement.setAttribute('data-lang', lang);
+          document.documentElement.setAttribute('lang', lang);
+        } catch (e) {}
+      })();
+    </script>
+
+    <style>
+/* Hallmark · v2.0.0 · shape: game key-art page (custom, from real game sites: Clash Royale, Brawl Stars, Alto's Odyssey) · genre: playful · job: follow until launch · signature: the full roster of 51 balls on arena grass · theme: custom, the game's own palette and face */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a pre-launch page has no buy action; made following the one action and kept store badges visibly not-yet */
+/* Hallmark · answered F4 · the two filled buttons are the TR and EN copies of one action; only one shows */
+      /* The game's own display face: Lilita One (OFL) with Turkish letters added, renamed as the OFL asks. */
+      @font-face { font-family: "Orb Clash Display"; src: url("/orbclash/img/orbclash-display.woff2") format("woff2"); font-display: swap; }
+      :root {
+        --night: #0d1a44;
+        --night-deep: #08112e;
+        --ink: #101634;
+        --paper: #fff7e4;
+        --muted: #c3cbec;
+        --gold: #ffc83a;
+        --gold-deep: #d98a10;
+        --grass: #4f9a35;
+        --grass-deep: #3c7d27;
+        --fire: #ff6a2b;
+        --ice: #8fdcff;
+        --display: "Orb Clash Display", "Arial Rounded MT Bold", system-ui, sans-serif;
+        --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --outline: 3px solid var(--ink);
+        --drop: 0 5px 0 var(--ink);
+        --radius: 18px;
+        --shade: rgb(16 22 52 / 0.55);
+        --shade-soft: rgb(16 22 52 / 0.7);
+        --measure: 72rem;
+      }
+      * { box-sizing: border-box; }
+      html, body { overflow-x: clip; }
+      body {
+        margin: 0; background: var(--night-deep); color: var(--paper);
+        font-family: var(--body); font-size: 17px; line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      img, video { display: block; max-width: 100%; height: auto; }
+      html[data-lang="tr"] [data-en] { display: none; }
+      html[data-lang="en"] [data-tr] { display: none; }
+      .wrap { width: min(100% - 2rem, var(--measure)); margin-inline: auto; }
+      h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.02; margin: 0; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+      h2 { font-size: clamp(2rem, 5vw, 3.4rem); color: var(--gold); text-shadow: 0 4px 0 var(--ink); -webkit-text-stroke: 1px var(--ink); }
+      p { margin: 0; }
+      a { color: var(--ice); }
+      a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+      /* Buttons as in the game: gold fill, ink outline, a hard drop shadow that sinks on press. */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        font-family: var(--display); font-size: 1.3rem; color: var(--ink); text-decoration: none;
+        background: var(--gold); border: var(--outline); border-radius: 14px; box-shadow: var(--drop);
+        padding: 0.55rem 1.4rem 0.6rem;
+        transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+      }
+      .btn:hover { background-color: var(--paper); }
+      .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+      .btn.ghost { background: var(--paper); }
+      .btn.ghost:hover { background: var(--gold); }
+
+      /* Top bar */
+      .top {
+        position: absolute; inset: 0 0 auto; z-index: 2;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 1rem clamp(1rem, 3vw, 2rem);
+      }
+      .studio { color: var(--paper); text-decoration: none; font-weight: 700; font-size: 0.95rem; text-shadow: 0 2px 0 var(--ink); }
+      .studio:hover { color: var(--gold); }
+      .lang { display: flex; gap: 0.3rem; }
+      .lang button:disabled { opacity: 0.5; cursor: not-allowed; }
+      .lang button {
+        font: 700 0.85rem var(--body); color: var(--ink); background: var(--paper);
+        border: 2px solid var(--ink); border-radius: 10px; padding: 0.2rem 0.6rem; cursor: pointer;
+        box-shadow: 0 3px 0 var(--ink);
+      }
+      html[data-lang="tr"] .lang button[value="tr"],
+      html[data-lang="en"] .lang button[value="en"] { background: var(--gold); }
+
+      /* Hero: the key art full bleed, the logo on it, as real game sites open. */
+      .hero {
+        position: relative; min-height: min(100svh, 860px);
+        display: grid; place-items: center; text-align: center;
+        padding: 5rem 1rem 3.5rem;
+        background: var(--night) url("/orbclash/img/hero.jpg") center 40% / cover no-repeat;
+      }
+      .hero::after {
+        content: ""; position: absolute; inset: auto 0 0; height: 45%;
+        background: linear-gradient(transparent, var(--night-deep));
+        pointer-events: none;
+      }
+      .hero-inner { position: relative; z-index: 1; display: grid; justify-items: center; gap: 1.1rem; }
+      .hero h1 img { width: min(78vw, 520px); height: auto; filter: drop-shadow(0 8px 0 var(--shade)); }
+      .tagline {
+        font-family: var(--display); font-size: clamp(1.4rem, 3.2vw, 2.1rem); color: var(--paper);
+        text-shadow: 0 3px 0 var(--ink), 0 0 18px var(--shade-soft);
+      }
+      .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 0.4rem; }
+      .badges { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem 0.8rem; }
+      .badges img { height: 40px; width: auto; filter: grayscale(1); opacity: 0.55; }
+      /* Google's PNG carries transparent margin: the visible badge is 67.2% of the canvas (measured on the studio page). */
+      .badges img.play { height: 60px; }
+      .soon { font-weight: 800; color: var(--paper); text-shadow: 0 2px 0 var(--ink); }
+
+      section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+      .lede { font-size: 1.15rem; color: var(--muted); max-width: 36rem; margin-top: 0.9rem; }
+
+      /* Trailer */
+      .trailer { background: var(--night-deep); }
+      .trailer .wrap { display: grid; gap: 2rem; align-items: center; }
+      @media (min-width: 60rem) { .trailer .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
+      .screen {
+        border: var(--outline); border-radius: var(--radius); overflow: hidden; background: var(--ink);
+        box-shadow: 0 8px 0 var(--ink);
+      }
+      .screen video { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
+      /* Roster: every ball, on the arena grass */
+      .roster { background: var(--grass); border-block: var(--outline); }
+      .roster h2 { color: var(--paper); }
+      .roster .lede { color: var(--paper); }
+      .balls {
+        list-style: none; margin: 2.2rem 0 0; padding: 0;
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 0.4rem 0.2rem;
+      }
+      .balls li { display: grid; justify-items: center; transition: transform 160ms ease; }
+      .balls img { width: 100px; height: 100px; }
+      @media (max-width: 30rem) {
+        .balls { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .balls img { width: 68px; height: 68px; }
+        .balls span { font-size: 0.7rem; }
+      }
+      /* The balls hop the way they do in the game. */
+      .balls li:hover { transform: translateY(-8px) rotate(-6deg); }
+      .balls span { font-weight: 700; font-size: 0.78rem; color: var(--paper); text-align: center; line-height: 1.2; text-shadow: 0 1px 0 var(--grass-deep); }
+
+      /* Arenas */
+      .arenas { background: var(--night); }
+      .arena-row {
+        list-style: none; margin: 2.2rem 0 0; padding: 0 0 0.6rem;
+        display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 22%); gap: 1rem;
+        overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin;
+      }
+      .arena-row li { scroll-snap-align: start; }
+      .arena-row figure { margin: 0; }
+      .arena-row img { width: 100%; aspect-ratio: 1; object-fit: cover; border: var(--outline); border-radius: var(--radius); box-shadow: var(--drop); }
+      .arena-row figcaption { margin-top: 0.7rem; }
+      .arena-row h3 { font-size: 1.35rem; color: var(--paper); }
+      .arena-row p { color: var(--muted); font-size: 0.9rem; }
+
+      /* Modes */
+      .modes .wrap { display: grid; gap: 2.5rem; align-items: center; }
+      @media (min-width: 52rem) { .modes .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+      .phones { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; max-width: 30rem; }
+      .phones img { border: var(--outline); border-radius: 22px; box-shadow: var(--drop); }
+      .phones img:nth-child(2) { transform: translateY(2.2rem); }
+      .mode-list { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: 1.1rem; }
+      .mode-list h3 { font-size: 1.5rem; color: var(--gold); }
+      .mode-list p { color: var(--muted); font-size: 1.05rem; }
+
+      /* Follow: the one action until the stores open */
+      .follow { background: var(--gold); color: var(--ink); border-top: var(--outline); text-align: center; }
+      .follow h2 { color: var(--ink); text-shadow: none; -webkit-text-stroke: 0; }
+      .follow .lede { color: var(--ink); margin-inline: auto; }
+      .social { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 2rem; }
+
+      footer { background: var(--ink); color: var(--muted); font-size: 0.9rem; padding: 1.6rem 0 2.4rem; }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; justify-content: space-between; }
+      footer nav { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; }
+      footer a { color: var(--muted); }
+      footer a:hover { color: var(--paper); }
+
+      @media (prefers-reduced-motion: reduce) {
+        .btn, .balls li { transition: none; }
+        .balls li:hover, .btn:active { transform: none; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="top">
+      <a class="studio" href="/">Lampwick Games</a>
+      <div class="lang">
+        <button type="button" value="tr">TR</button>
+        <button type="button" value="en">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <h1><img src="/orbclash/img/logo.webp" width="720" height="480" alt="Orb Clash" /></h1>
+          <p class="tagline" data-tr>Topunu seç. Bir kez nişan al. Dövüşü izle.</p>
+          <p class="tagline" data-en>Pick a ball. Aim once. Watch the fight.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#follow" data-tr>Bizi takip et</a>
+            <a class="btn" href="#follow" data-en>Follow us</a>
+            <a class="btn ghost" href="#trailer" data-tr>Bir raunt izle</a>
+            <a class="btn ghost" href="#trailer" data-en>Watch a round</a>
+          </div>
+          <!-- Pre-launch: the Play listing is closed-test only (404 to the public) and the App Store version is in review.
+               When a store opens, wrap its badge in <a href="..."> and drop the grey filter. -->
+          <div class="badges">
+            <img src="/rozet/app-store-en.svg" width="120" height="40" alt="App Store" />
+            <img class="play" src="/rozet/google-play-en.png" width="155" height="60" alt="Google Play" />
+            <span class="soon" data-tr>Yakında</span>
+            <span class="soon" data-en>Coming soon</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="trailer" id="trailer">
+        <div class="wrap">
+          <div>
+            <h2 data-tr>Her raunt tek atışlık bir düello</h2>
+            <h2 data-en>Every round is a one-shot duel</h2>
+            <p class="lede" data-tr>Üç toptan birini seç, açıyı kilitle, yeteneğe doğru anda dokun. Gerisini fizik halleder.</p>
+            <p class="lede" data-en>Pick one of three balls, lock the angle, tap the skill at the right moment. Physics does the rest.</p>
+          </div>
+          <div class="screen">
+            <video src="/orbclash/img/trailer.mp4" poster="/orbclash/img/trailer.jpg" controls preload="none" playsinline width="1280" height="720"></video>
+          </div>
+        </div>
+      </section>
+
+      <section class="roster">
+        <div class="wrap">
+          <h2 data-tr>51 top, her biri kendi dövüşüyle</h2>
+          <h2 data-en>51 balls, each with its own fight</h2>
+          <p class="lede" data-tr>Ateş, buz, mayın, şimşek. Topla, seviye atlat, altı topluk desteni kur.</p>
+          <p class="lede" data-en>Fire, ice, mines, lightning. Collect them, level them up, build your deck of six.</p>
+          <ul class="balls">
+            <li><img src="/orbclash/img/balls/ember_sprite.webp" width="100" height="100" alt="" loading="lazy" /><span>Ember Sprite</span></li>
+            <li><img src="/orbclash/img/balls/frost_sprite.webp" width="100" height="100" alt="" loading="lazy" /><span>Frost Sprite</span></li>
+            <li><img src="/orbclash/img/balls/thunder_hawk.webp" width="100" height="100" alt="" loading="lazy" /><span>Thunder Hawk</span></li>
+            <li><img src="/orbclash/img/balls/cinder_fox.webp" width="100" height="100" alt="" loading="lazy" /><span>Cinder Fox</span></li>
+            <li><img src="/orbclash/img/balls/ice_wyrm.webp" width="100" height="100" alt="" loading="lazy" /><span>Ice Wyrm</span></li>
+            <li><img src="/orbclash/img/balls/magma_titan.webp" width="100" height="100" alt="" loading="lazy" /><span>Magma Titan</span></li>
+            <li><img src="/orbclash/img/balls/root_warden.webp" width="100" height="100" alt="" loading="lazy" /><span>Root Warden</span></li>
+            <li><img src="/orbclash/img/balls/spark_jelly.webp" width="100" height="100" alt="" loading="lazy" /><span>Spark Jelly</span></li>
+            <li><img src="/orbclash/img/balls/tide_kraken.webp" width="100" height="100" alt="" loading="lazy" /><span>Tide Kraken</span></li>
+            <li><img src="/orbclash/img/balls/skate_penguin.webp" width="100" height="100" alt="" loading="lazy" /><span>Skate Penguin</span></li>
+            <li><img src="/orbclash/img/balls/glacier_yeti.webp" width="100" height="100" alt="" loading="lazy" /><span>Glacier Yeti</span></li>
+            <li><img src="/orbclash/img/balls/venom_palm.webp" width="100" height="100" alt="" loading="lazy" /><span>Venom Palm</span></li>
+            <li><img src="/orbclash/img/balls/storm_imp.webp" width="100" height="100" alt="" loading="lazy" /><span>Storm Imp</span></li>
+            <li><img src="/orbclash/img/balls/gear_mouse.webp" width="100" height="100" alt="" loading="lazy" /><span>Gear Mouse</span></li>
+            <li><img src="/orbclash/img/balls/dragonling.webp" width="100" height="100" alt="" loading="lazy" /><span>Dragonling</span></li>
+            <li><img src="/orbclash/img/balls/witch_mushroom.webp" width="100" height="100" alt="" loading="lazy" /><span>Witch Mushroom</span></li>
+            <li><img src="/orbclash/img/balls/basalt_brute.webp" width="100" height="100" alt="" loading="lazy" /><span>Basalt Brute</span></li>
+            <li><img src="/orbclash/img/balls/beetle_knight.webp" width="100" height="100" alt="" loading="lazy" /><span>Beetle Knight</span></li>
+            <li><img src="/orbclash/img/balls/bellcap.webp" width="100" height="100" alt="" loading="lazy" /><span>Bellcap</span></li>
+            <li><img src="/orbclash/img/balls/bellows_gecko.webp" width="100" height="100" alt="" loading="lazy" /><span>Bellows Gecko</span></li>
+            <li><img src="/orbclash/img/balls/clockwork_knight.webp" width="100" height="100" alt="" loading="lazy" /><span>Clockwork Knight</span></li>
+            <li><img src="/orbclash/img/balls/croaker_toad.webp" width="100" height="100" alt="" loading="lazy" /><span>Croaker Toad</span></li>
+            <li><img src="/orbclash/img/balls/curling_tortoise.webp" width="100" height="100" alt="" loading="lazy" /><span>Curling Tortoise</span></li>
+            <li><img src="/orbclash/img/balls/dandelion_drifter.webp" width="100" height="100" alt="" loading="lazy" /><span>Dandelion Drifter</span></li>
+            <li><img src="/orbclash/img/balls/fuse_beetle.webp" width="100" height="100" alt="" loading="lazy" /><span>Fuse Beetle</span></li>
+            <li><img src="/orbclash/img/balls/gem_armadillo.webp" width="100" height="100" alt="" loading="lazy" /><span>Gem Armadillo</span></li>
+            <li><img src="/orbclash/img/balls/glimmer_cap.webp" width="100" height="100" alt="" loading="lazy" /><span>Glimmer Cap</span></li>
+            <li><img src="/orbclash/img/balls/gnome_tinkerer.webp" width="100" height="100" alt="" loading="lazy" /><span>Gnome Tinkerer</span></li>
+            <li><img src="/orbclash/img/balls/lantern_bug.webp" width="100" height="100" alt="" loading="lazy" /><span>Lantern Bug</span></li>
+            <li><img src="/orbclash/img/balls/mist_wraith.webp" width="100" height="100" alt="" loading="lazy" /><span>Mist Wraith</span></li>
+            <li><img src="/orbclash/img/balls/pipcap.webp" width="100" height="100" alt="" loading="lazy" /><span>Pipcap</span></li>
+            <li><img src="/orbclash/img/balls/prism_sprite.webp" width="100" height="100" alt="" loading="lazy" /><span>Prism Sprite</span></li>
+            <li><img src="/orbclash/img/balls/rail_rat.webp" width="100" height="100" alt="" loading="lazy" /><span>Rail Rat</span></li>
+            <li><img src="/orbclash/img/balls/rime_swan.webp" width="100" height="100" alt="" loading="lazy" /><span>Rime Swan</span></li>
+            <li><img src="/orbclash/img/balls/sand_crab.webp" width="100" height="100" alt="" loading="lazy" /><span>Sand Crab</span></li>
+            <li><img src="/orbclash/img/balls/shade_moth.webp" width="100" height="100" alt="" loading="lazy" /><span>Shade Moth</span></li>
+            <li><img src="/orbclash/img/balls/skipper_otter.webp" width="100" height="100" alt="" loading="lazy" /><span>Skipper Otter</span></li>
+            <li><img src="/orbclash/img/balls/sky_owl.webp" width="100" height="100" alt="" loading="lazy" /><span>Sky Owl</span></li>
+            <li><img src="/orbclash/img/balls/slag_slug.webp" width="100" height="100" alt="" loading="lazy" /><span>Slag Slug</span></li>
+            <li><img src="/orbclash/img/balls/slide_seal.webp" width="100" height="100" alt="" loading="lazy" /><span>Slide Seal</span></li>
+            <li><img src="/orbclash/img/balls/slime_blob.webp" width="100" height="100" alt="" loading="lazy" /><span>Slime Blob</span></li>
+            <li><img src="/orbclash/img/balls/snap_vine.webp" width="100" height="100" alt="" loading="lazy" /><span>Snap Vine</span></li>
+            <li><img src="/orbclash/img/balls/spit_newt.webp" width="100" height="100" alt="" loading="lazy" /><span>Spit Newt</span></li>
+            <li><img src="/orbclash/img/balls/spore_king.webp" width="100" height="100" alt="" loading="lazy" /><span>Spore King</span></li>
+            <li><img src="/orbclash/img/balls/springcap.webp" width="100" height="100" alt="" loading="lazy" /><span>Springcap</span></li>
+            <li><img src="/orbclash/img/balls/stone_golem.webp" width="100" height="100" alt="" loading="lazy" /><span>Stone Golem</span></li>
+            <li><img src="/orbclash/img/balls/storm_djinn.webp" width="100" height="100" alt="" loading="lazy" /><span>Storm Djinn</span></li>
+            <li><img src="/orbclash/img/balls/thunder_ram.webp" width="100" height="100" alt="" loading="lazy" /><span>Thunder Ram</span></li>
+            <li><img src="/orbclash/img/balls/tin_cannon.webp" width="100" height="100" alt="" loading="lazy" /><span>Tin Cannon</span></li>
+            <li><img src="/orbclash/img/balls/truffle_mole.webp" width="100" height="100" alt="" loading="lazy" /><span>Truffle Mole</span></li>
+            <li><img src="/orbclash/img/balls/tusk_walrus.webp" width="100" height="100" alt="" loading="lazy" /><span>Tusk Walrus</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="arenas">
+        <div class="wrap">
+          <h2 data-tr>On arena, on Bekçi</h2>
+          <h2 data-en>Ten arenas, ten Keepers</h2>
+          <p class="lede" data-tr>Her arenayı bir Efsanevi top korur. En tepede Taç bekler.</p>
+          <p class="lede" data-en>A Legendary ball guards every arena. The Crown waits at the top.</p>
+          <ul class="arena-row">
+            <li><figure><img src="/orbclash/img/arenas/meadow_grounds.webp" width="480" height="480" alt="" loading="lazy" /><figcaption><h3>Meadow Grounds</h3><p data-tr>Başlangıç arenası</p><p data-en>Starting arena</p></figcaption></figure></li>
+            <li><figure><img src="/orbclash/img/arenas/mushroom_hollow.webp" width="480" height="480" alt="" loading="lazy" /><figcaption><h3>Mushroom Hollow</h3><p data-tr>300 kupada açılır</p><p data-en>Opens at 300 trophies</p></figcaption></figure></li>
+            <li><figure><img src="/orbclash/img/arenas/frost_lake.webp" width="480" height="480" alt="" loading="lazy" /><figcaption><h3>Frost Lake</h3><p data-tr>700 kupada açılır</p><p data-en>Opens at 700 trophies</p></figcaption></figure></li>
+            <li><figure><img src="/orbclash/img/arenas/ember_crags.webp" width="480" height="480" alt="" loading="lazy" /><figcaption><h3>Ember Crags</h3><p data-tr>1200 kupada açılır</p><p data-en>Opens at 1200 trophies</p></figcaption></figure></li>
+            <li><figure><img src="/orbclash/img/arenas/tide_caves.webp" width="480" height="480" alt="" loading="lazy" /><figcaption><h3>Tide Caves</h3><p data-tr>1800 kupada açılır</p><p data-en>Opens at 1800 trophies</p></figcaption></figure></li>
+            <li><figure><img src="/orbclash/img/arenas/clockwork_yard.webp" width="480" height="480" alt="" loading="lazy" /><figcaption><h3>Clockwork Yard</h3><p data-tr>2500 kupada açılır</p><p data-en>Opens at 2500 trophies</p></figcaption></figure></li>
+            <li><figure><img src="/orbclash/img/arenas/thorn_jungle.webp" width="480" height="480" alt="" loading="lazy" /><figcaption><h3>Thorn Jungle</h3><p data-tr>3300 kupada açılır</p><p data-en>Opens at 3300 trophies</p></figcaption></figure></li>
+            <li><figure><img src="/orbclash/img/arenas/storm_peaks.webp" width="480" height="480" alt="" loading="lazy" /><figcaption><h3>Storm Peaks</h3><p data-tr>4200 kupada açılır</p><p data-en>Opens at 4200 trophies</p></figcaption></figure></li>
+            <li><figure><img src="/orbclash/img/arenas/crystal_caverns.webp" width="480" height="480" alt="" loading="lazy" /><figcaption><h3>Crystal Caverns</h3><p data-tr>5500 kupada açılır</p><p data-en>Opens at 5500 trophies</p></figcaption></figure></li>
+            <li><figure><img src="/orbclash/img/arenas/sky_spire.webp" width="480" height="480" alt="" loading="lazy" /><figcaption><h3>Sky Spire</h3><p data-tr>7000 kupada açılır</p><p data-en>Opens at 7000 trophies</p></figcaption></figure></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="modes">
+        <div class="wrap">
+          <div class="phones">
+            <img src="/orbclash/img/2_pick.jpg" width="540" height="960" alt="" loading="lazy" />
+            <img src="/orbclash/img/1_fight.jpg" width="540" height="960" alt="" loading="lazy" />
+          </div>
+          <div>
+            <h2 data-tr>Kiminle istersen dövüş</h2>
+            <h2 data-en>Fight whoever you like</h2>
+            <ul class="mode-list" data-tr>
+              <li><h3>Dereceli</h3><p>Gerçek oyunculara karşı kupa kazan, sezon tablosunda yüksel.</p></li>
+              <li><h3>Dostluk maçı</h3><p>Arkadaşına oda kodunu ver, canlı olarak karşılaşın.</p></li>
+              <li><h3>Klanlar</h3><p>Top bağışla, klanınla birlikte seviye atla, haftalık ödül al.</p></li>
+            </ul>
+            <ul class="mode-list" data-en>
+              <li><h3>Ranked</h3><p>Win trophies against real players and climb the season board.</p></li>
+              <li><h3>Friendly battles</h3><p>Share a room code and play a friend live.</p></li>
+              <li><h3>Clans</h3><p>Donate balls, level up together, collect weekly rewards.</p></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="follow" id="follow">
+        <div class="wrap">
+          <h2 data-tr>Çıkış gününü kaçırma</h2>
+          <h2 data-en>Be there on launch day</h2>
+          <p class="lede" data-tr>Yeni toplar, dövüş klipleri ve mağaza açılışı ilk burada.</p>
+          <p class="lede" data-en>New balls, fight clips and the store launch, first here.</p>
+          <div class="social">
+            <a class="btn ghost" href="https://www.youtube.com/@orbclashgame" rel="me">YouTube</a>
+            <a class="btn ghost" href="https://www.tiktok.com/@orbclashgame" rel="me">TikTok</a>
+            <a class="btn ghost" href="https://www.instagram.com/orbclashgame" rel="me">Instagram</a>
+            <a class="btn ghost" href="https://x.com/OrbClashGame" rel="me">X</a>
+            <a class="btn ghost" href="https://www.facebook.com/orbclashgame" rel="me">Facebook</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>&copy; 2026 Lampwick Games</span>
+        <nav aria-label="Orb Clash">
+          <a href="mailto:orbclashgame@gmail.com">orbclashgame@gmail.com</a>
+          <a href="/orbclash/privacy" data-tr>Gizlilik</a>
+          <a href="/orbclash/privacy" data-en>Privacy</a>
+          <a href="/orbclash/delete-account" data-tr>Hesap silme</a>
+          <a href="/orbclash/delete-account" data-en>Delete account</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      document.querySelector('.lang').addEventListener('click', function (e) {
+        var lang = e.target.value;
+        if (!lang) return;
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang);
+        try { localStorage.setItem('lw_lang', lang); } catch (err) {}
+      });
+
+    </script>
+  </body>
+</html>
