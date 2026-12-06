@@ -1,0 +1,13 @@
+# Lampwick Games
+
+> A one-person game studio. Its games: Orb Clash and Bite Club.
+
+## Orb Clash
+
+Orb Clash is a free ball vs ball battle game for iPhone and Android. Each round you pick one of three balls from your six-ball deck, aim the launch once and watch the physics fight. It has 51 balls with their own skills, 10 arenas, ranked PvP, seasons, clans and live friendly battles. It is in English, Turkish, Spanish, Portuguese and Indonesian.
+
+- [Orb Clash page](https://lampwickgames.com/orbclash/)
+- [Google Play](https://play.google.com/store/apps/details?id=com.gkc91.orbclash)
+- [App Store](https://apps.apple.com/app/id6833832562)
+- [Trailer](https://www.youtube.com/watch?v=D8ipjb7YR3k)
+- [Privacy policy](https://lampwickgames.com/orbclash/privacy)

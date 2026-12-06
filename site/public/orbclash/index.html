@@ -3,13 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Orb Clash</title>
-    <meta name="description" content="Orb Clash: pick a ball, aim once, watch the fight. A ball-vs-ball battle game for phones by Lampwick Games." />
+    <title>Orb Clash: Ball vs Ball Battle Game for iPhone and Android</title>
+    <meta name="description" content="Orb Clash is a free ball vs ball battle game for iPhone and Android. Pick a ball, aim once and watch the physics fight: 51 balls, 10 arenas, ranked PvP." />
     <link rel="icon" href="/orbclash/img/icon.png" />
-    <meta property="og:title" content="Orb Clash" />
+    <meta property="og:title" content="Orb Clash: Ball vs Ball Battle" />
     <meta property="og:description" content="Pick a ball. Aim once. Watch the fight." />
     <meta property="og:image" content="https://lampwickgames.com/orbclash/img/hero.jpg" />
-    <meta property="og:url" content="https://lampwickgames.com/orbclash" />
+    <meta property="og:url" content="https://lampwickgames.com/orbclash/" />
+    <link rel="canonical" href="https://lampwickgames.com/orbclash/" />
+    <meta name="apple-itunes-app" content="app-id=6833832562" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "MobileApplication"], "name": "Orb Clash", "alternateName": ["Orb Clash: Ball vs Ball Battle", "Orb Clash: Ball Battle Arena"], "url": "https://lampwickgames.com/orbclash/", "image": "https://lampwickgames.com/orbclash/img/hero.jpg", "description": "Orb Clash is a free ball vs ball battle game for iPhone and Android. Each round you pick one of three balls from your six-ball deck, aim the launch once and watch the physics fight. 51 balls with their own skills, 10 arenas, ranked PvP, seasons, clans and live friendly battles.", "genre": ["Battle", "Strategy", "Physics"], "gamePlatform": ["iOS", "Android"], "operatingSystem": "iOS, Android", "applicationCategory": "GameApplication", "playMode": "MultiPlayer", "inLanguage": ["en", "tr", "es", "pt", "id"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "installUrl": ["https://play.google.com/store/apps/details?id=com.gkc91.orbclash", "https://apps.apple.com/app/id6833832562"], "sameAs": ["https://play.google.com/store/apps/details?id=com.gkc91.orbclash", "https://apps.apple.com/app/id6833832562"], "trailer": {"@type": "VideoObject", "name": "Orb Clash trailer", "description": "Orb Clash gameplay trailer: pick a ball, aim, watch the fight.", "thumbnailUrl": "https://lampwickgames.com/orbclash/img/trailer.jpg", "embedUrl": "https://www.youtube.com/embed/D8ipjb7YR3k", "contentUrl": "https://lampwickgames.com/orbclash/img/trailer.mp4", "uploadDate": "2026-12-05"}, "publisher": {"@type": "Organization", "name": "Lampwick Games", "url": "https://lampwickgames.com/", "sameAs": ["https://www.youtube.com/@orbclashgame", "https://www.instagram.com/orbclashgame", "https://www.tiktok.com/@orbclashgame", "https://www.facebook.com/orbclashgame", "https://x.com/OrbClashGame"]}}</script>
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -122,10 +125,9 @@
       @media (min-width: 56rem) { .play .wrap { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
       .play .sub { color: var(--sky-ink); max-width: 30rem; }
       .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin-top: 1.4rem; }
-      .badges img { height: 40px; width: auto; filter: grayscale(1); opacity: 0.6; }
+      .badges img { height: 40px; width: auto; display: block; }
       /* Google's PNG carries transparent margin: the visible badge is 67.2% of the canvas. */
       .badges img.play-badge { height: 60px; }
-      .soon { font-weight: 900; color: var(--sky-ink); }
       .trio { display: flex; justify-content: center; align-items: flex-end; }
       .trio img { width: clamp(110px, 16vw, 210px); filter: drop-shadow(0 10px 0 var(--shade)); }
       .trio img:nth-child(2) { width: clamp(150px, 22vw, 280px); margin-inline: -2.2rem; position: relative; z-index: 1; }
@@ -233,13 +235,10 @@
             <h2 class="title" data-en>Pick. Aim. Clash!</h2>
             <p class="sub" data-tr>Her raunt destenden üç top gelir. Birini seç, açıyı kilitle, yeteneğe doğru anda dokun. Gerisi fizik.</p>
             <p class="sub" data-en>Each round three balls come from your deck. Pick one, lock the angle, tap the skill at the right moment. Physics does the rest.</p>
-            <!-- Pre-launch: the Play listing is closed-test only (404 to the public) and the App Store version is in review.
-                 When a store opens, wrap its badge in <a href="..."> and drop the grey filter. -->
+            <!-- Live on both stores since 2026-12-05/06. -->
             <div class="badges">
-              <img src="/rozet/app-store-en.svg" width="120" height="40" alt="App Store" />
-              <img class="play-badge" src="/rozet/google-play-en.png" width="155" height="60" alt="Google Play" />
-              <span class="soon" data-tr>Yakında</span>
-              <span class="soon" data-en>Coming soon</span>
+              <a href="https://apps.apple.com/app/id6833832562"><img src="/rozet/app-store-en.svg" width="120" height="40" alt="Download on the App Store" /></a>
+              <a href="https://play.google.com/store/apps/details?id=com.gkc91.orbclash"><img class="play-badge" src="/rozet/google-play-en.png" width="155" height="60" alt="Get it on Google Play" /></a>
             </div>
           </div>
           <div class="trio" aria-hidden="true">
@@ -355,8 +354,8 @@
       <section class="band modes">
         <div class="wrap">
           <div class="phones">
-            <img src="/orbclash/img/2_pick.jpg" width="540" height="960" alt="" loading="lazy" />
-            <img src="/orbclash/img/1_fight.jpg" width="540" height="960" alt="" loading="lazy" />
+            <img src="/orbclash/img/2_pick.jpg" width="540" height="960" alt="Orb Clash: picking one of three balls before a round" loading="lazy" />
+            <img src="/orbclash/img/1_fight.jpg" width="540" height="960" alt="Orb Clash: two balls fighting in an arena" loading="lazy" />
           </div>
           <div>
             <h2 class="title" data-tr>Kiminle istersen dövüş</h2>
