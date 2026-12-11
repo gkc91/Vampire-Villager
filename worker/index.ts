@@ -326,7 +326,9 @@ export class GameRoom implements DurableObject {
 
     if (url.pathname.startsWith('/send/')) {
       if (!httpPeer) return new Response('peer required', { status: 400 });
-      if (!this.streams.has(httpPeer)) {
+      // WebSocket eşleri de POST'la gönderebilir (Orb Clash'in iPhone'u, 2026-12-11): iPhone'da WebSocket alıyor ama
+      // gönderemiyor, HTTP akışı ise hiç almıyor; o yüzden WebSocket'ten alıp buradan gönderiyor.
+      if (!this.streams.has(httpPeer) && !this.peers().some((p) => p.peerId === httpPeer)) {
         // Akış kopmuş: istemci yeniden bağlanmalı, mesajı sessizce yutma.
         logEvent(this.roomLabel, 'POST reddedildi (akış yok)', { peer: httpPeer.slice(0, 8) });
         return new Response('stream gone', { status: 409 });
