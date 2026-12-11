@@ -378,6 +378,9 @@ export class GameRoom implements DurableObject {
     const stream = new ReadableStream<Uint8Array>({
       start(controller) {
         room.streams.set(peerId, controller);
+        // iOS (NSURLSession, under Unity's UnityWebRequest) holds a stream's first bytes back until about 512 have come,
+        // so the iPhone never saw the short welcome (Orb Clash 0.1.20, 2026-12-11). A comment pads past it; readers skip it.
+        controller.enqueue(room.encoder.encode(`: ${' '.repeat(2048)}\n\n`));
         const others = room.allPeerIds().filter((id) => id !== peerId);
         logEvent(room.roomLabel, 'HTTP akışı açıldı', {
           peer: peerId.slice(0, 8),
